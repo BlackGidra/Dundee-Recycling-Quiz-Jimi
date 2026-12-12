@@ -35,7 +35,7 @@ import com.daniel.recyclingquiz.ui.theme.DarkGreen
 @Composable
 fun QuizScreen(onQuizFinished: (Int) -> Unit){
     val question = QuizTopic.entries
-    var currentIndex by remember { mutableStateOf(15)}
+    var currentIndex by remember { mutableStateOf(0)}
     var selectedOption by remember {mutableStateOf<Int?>(null)}
     var isSubmitted by remember {mutableStateOf(false)}
     var score by remember {mutableStateOf(0)}

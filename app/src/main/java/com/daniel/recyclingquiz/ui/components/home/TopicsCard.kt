@@ -30,9 +30,9 @@ fun TopicsCard(){
         horizontalAlignment = Alignment.CenterHorizontally
     ){
         Text(
-            text = "Topics: Paper & Cardboard,\n" +
-                    "Food Waste, Batteries &\n" +
-                    "Electricals, Bulky Items",
+            text = "Topics: Plastic & Metal,\n" +
+                    "Paper & Card, Glass,\n" +
+                    "Food Waste",
             fontSize = 20.sp,
             color = Color.Black,
             textAlign = TextAlign.Center
