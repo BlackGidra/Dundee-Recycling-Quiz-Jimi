@@ -1,5 +1,6 @@
 package com.daniel.recyclingquiz.ui.screens
 
+import android.widget.Space
 import androidx.compose.animation.AnimatedVisibility
 import com.daniel.recyclingquiz.R
 import androidx.compose.animation.core.tween
@@ -10,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -72,7 +75,7 @@ fun SplashScreen(onFinished: () -> Unit = {}){
                 Image(
                     painter = painterResource(id = R.mipmap.drq_icon_foreground),
                     contentDescription = "Logo",
-                    modifier = Modifier.size(120.dp)
+                    modifier = Modifier.size(160.dp)
                 )
             }
 
@@ -81,14 +84,16 @@ fun SplashScreen(onFinished: () -> Unit = {}){
                 enter = fadeIn(animationSpec = tween(500))
             ) {
                 Text(
-                    text = "Dundee\n" +
+                    text = "Dundee\n\n" +
                             "Recycling Quiz",
-                    fontSize = 32.sp,
+                    fontSize = 40.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.White,
+                    textAlign = TextAlign.Center
                 )
-            }
 
+            }
+            Spacer(modifier = Modifier.size(30.dp))
             AnimatedVisibility(
                 visible = subtitleVisible,
                 enter = fadeIn(animationSpec = tween(500))
@@ -96,8 +101,9 @@ fun SplashScreen(onFinished: () -> Unit = {}){
                 Text(
                     text = "Recycle Right for Dundee\n" +
                             "UN SDG 12.5",
-                    fontSize = 16.sp,
-                    color = Color.White
+                    fontSize = 20.sp,
+                    color = Color.White,
+                    textAlign = TextAlign.Center
                 )
             }
         }
@@ -112,7 +118,7 @@ fun SplashScreen(onFinished: () -> Unit = {}){
             Text(
                 text = "by Daniel",
                 fontSize = 20.sp,
-                color = Color.Black
+                color = Color.White
             )
         }
     }

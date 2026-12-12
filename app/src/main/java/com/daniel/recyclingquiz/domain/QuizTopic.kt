@@ -10,7 +10,7 @@ enum class QuizTopic(
     val explanation: String
 )
 {
-    //Topic 2: Paper & Card
+    //Topic 1: Plastic & Metal
     PLASTIC_1(
         topicTitle = "Topic 1 of 4: Plastic & Metal",
         tip = "Rinse plastic bottles, tubs, and trays before putting them in the Burgundy Bin.",
@@ -18,7 +18,7 @@ enum class QuizTopic(
         questionNumber = 1,
         options = listOf("A. Blue bin", "B. Burgundy bin", "C. Grey general bin"),
         correctAnswer = 1,
-        explanation = "Plastic bottles go in the Burgundy bin — give them a quick rinse first (Dundee Council)."
+        explanation = "Plastic bottles go in the Burgundy bin - give them a quick rinse first (Dundee Council)."
     ),
     PLASTIC_2(
         topicTitle = "Topic 1 of 4: Plastic & Metal",
@@ -40,7 +40,7 @@ enum class QuizTopic(
     ),
     PLASTIC_4(
         topicTitle = "Topic 1 of 4: Plastic & Metal",
-        tip = "Empty aerosol cans (like deodorant) can be recycled — just do not pierce or squash them.",
+        tip = "Empty aerosol cans (like deodorant) can be recycled - just do not pierce or squash them.",
         questions = "Where should an empty metal aerosol can go?",
         questionNumber = 4,
         options = listOf("A. Grey general bin", "B. Burgundy bin", "C. Blue bin"),
@@ -60,7 +60,7 @@ enum class QuizTopic(
     ),
     PAPER_2(
         topicTitle = "Topic 2 of 4: Paper & Card",
-        tip = "Greasy or food-stained cardboard cannot be recycled — only clean, dry paper goes in the Blue Bin.",
+        tip = "Greasy or food-stained cardboard cannot be recycled - only clean, dry paper goes in the Blue Bin.",
         questions = "Where should a greasy, cheese-stained pizza box go?",
         questionNumber = 2,
         options = listOf("A. Blue bin", "B. Burgundy bin", "C. Grey general bin"),
@@ -78,7 +78,7 @@ enum class QuizTopic(
     ),
     PAPER_4(
         topicTitle = "Topic 2 of 4: Paper & Card",
-        tip = "Food & drink cartons (Tetra Paks) have plastic/foil layers, so they go in the Burgundy Bin — not Blue.",
+        tip = "Food & drink cartons (Tetra Paks) have plastic/foil layers, so they go in the Burgundy Bin - not Blue.",
         questions = "Where should a rinsed cardboard juice carton (Tetra Pak) go?",
         questionNumber = 4,
         options = listOf("A. Blue bin", "B. Burgundy bin", "C. Grey general bin"),
@@ -89,7 +89,7 @@ enum class QuizTopic(
     //Topic 3: Glass
     GLASS_1(
         topicTitle = "Topic 3 of 4: Glass",
-        tip = "Glass bottles and jars are NOT collected in the Burgundy or Blue bins — use local Glass Recycling Points.",
+        tip = "Glass bottles and jars are NOT collected in the Burgundy or Blue bins - use local Glass Recycling Points.",
         questions = "Where should an empty, rinsed glass jam jar go?",
         questionNumber = 1,
         options = listOf("A. Glass recycling point", "B. Burgundy bin", "C. Blue bin"),
@@ -103,7 +103,7 @@ enum class QuizTopic(
         questionNumber = 2,
         options = listOf("A. Smash it first", "B. Empty and rinse it", "C. Put it in a plastic bag"),
         correctAnswer = 1,
-        explanation = "Empty and rinse glass bottles and place them loose into the glass bank — never in plastic bags."
+        explanation = "Empty and rinse glass bottles and place them loose into the glass bank - never in plastic bags."
     ),
     GLASS_3(
         topicTitle = "Topic 3 of 4: Glass",
@@ -145,7 +145,7 @@ enum class QuizTopic(
     ),
     FOOD_3(
         topicTitle = "Topic 4 of 4: Food Waste",
-        tip = "Never use standard plastic carrier bags to line your food caddy — use compostable liners or newspaper.",
+        tip = "Never use standard plastic carrier bags to line your food caddy - use compostable liners or newspaper.",
         questions = "What should you use to line your food waste caddy?",
         questionNumber = 3,
         options = listOf("A. Any plastic bag", "B. Aluminium foil", "C. Compostable liner or newspaper"),
@@ -154,7 +154,7 @@ enum class QuizTopic(
     ),
     FOOD_4(
         topicTitle = "Topic 4 of 4: Food Waste",
-        tip = "Both cooked and raw food waste — including meat, fish, and bones — can go in the Food Waste Caddy.",
+        tip = "Both cooked and raw food waste - including meat, fish, and bones - can go in the Food Waste Caddy.",
         questions = "Where should cooked food leftovers and chicken bones go?",
         questionNumber = 4,
         options = listOf("A. Food waste caddy", "B. Burgundy bin", "C. Grey general bin"),

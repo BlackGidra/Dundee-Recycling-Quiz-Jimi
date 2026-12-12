@@ -1,6 +1,5 @@
-package com.daniel.recyclingquiz.ui.components
+package com.daniel.recyclingquiz.ui.components.quiz
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,22 +16,26 @@ import androidx.compose.ui.unit.sp
 import com.daniel.recyclingquiz.ui.theme.DarkGreen
 
 @Composable
-fun BackToHomeButton(onClick: () -> Unit = {}){
+fun SubmitButton(
+    text: String = "Submit Answer",
+    enabled: Boolean = true,
+    onClick: () -> Unit = {}
+) {
     Button(
         onClick = onClick,
+        enabled = enabled,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 28.dp)
             .height(60.dp),
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(2.dp, DarkGreen),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color.White,
-            contentColor = DarkGreen,
+            containerColor = DarkGreen,
+            contentColor = Color.White
         )
     ) {
         Text(
-            text = "Back to Home",
+            text = text,
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold
         )

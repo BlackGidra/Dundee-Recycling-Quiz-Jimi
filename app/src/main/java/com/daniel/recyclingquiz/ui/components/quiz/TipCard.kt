@@ -1,4 +1,4 @@
-package com.daniel.recyclingquiz.ui.components
+package com.daniel.recyclingquiz.ui.components.quiz
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,19 +19,25 @@ import com.daniel.recyclingquiz.ui.theme.DarkBlue
 import com.daniel.recyclingquiz.ui.theme.LightBlue
 
 @Composable
-fun ExplanationCard(explanation: String){
+fun TipCard(tip: String){
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(74.dp)
+            .height(110.dp)
             .padding(start = 20.dp, end = 20.dp)
             .background(LightBlue)
             .border(width = 1.dp, Blue, RoundedCornerShape(10.dp))
-            .padding(start = 14.dp),
+            .padding(start = 10.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(
-            text = explanation,
+            text = "Dundee Local Tip:",
+            fontSize = 18.sp,
+            color = DarkBlue,
+            textAlign = TextAlign.Start
+        )
+        Text(
+            text = tip,
             fontSize = 18.sp,
             color = DarkBlue,
             textAlign = TextAlign.Start,

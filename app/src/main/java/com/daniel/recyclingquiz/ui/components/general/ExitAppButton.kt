@@ -1,4 +1,4 @@
-package com.daniel.recyclingquiz.ui.components
+package com.daniel.recyclingquiz.ui.components.general
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxWidth

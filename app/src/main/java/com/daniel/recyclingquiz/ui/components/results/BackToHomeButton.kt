@@ -1,5 +1,6 @@
-package com.daniel.recyclingquiz.ui.components
+package com.daniel.recyclingquiz.ui.components.results
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,32 +17,7 @@ import androidx.compose.ui.unit.sp
 import com.daniel.recyclingquiz.ui.theme.DarkGreen
 
 @Composable
-fun AnswerButton(
-    title: String,
-    isSelected: Boolean = false,
-    isSubmitted: Boolean = false,
-    isCorrect: Boolean = false,
-    onClick: () -> Unit = {}
-) {
-    val backgroundColor = when {
-        isSubmitted && isCorrect ->Color(0xFFDCFCE7)
-        isSubmitted && isSelected && !isCorrect -> Color(0xFFFEE2E2)
-        isSelected -> Color(0xFFDCFCE7)
-        else -> Color.White
-    }
-    val borderColor = when {
-        isSubmitted && isCorrect -> DarkGreen
-        isSubmitted && isSelected && !isCorrect -> Color(0xFFDC2626)
-        isSelected -> DarkGreen
-        else -> Color(0xFFD1D5DB)
-    }
-    val textColor = when {
-        isSubmitted && isSelected && !isCorrect -> Color(0xFF991B1B)
-        isSubmitted && isCorrect || isSelected -> DarkGreen
-        else -> Color(0xFF374151)
-    }
-
-
+fun BackToHomeButton(onClick: () -> Unit = {}){
     Button(
         onClick = onClick,
         modifier = Modifier
@@ -49,13 +25,14 @@ fun AnswerButton(
             .padding(horizontal = 28.dp)
             .height(60.dp),
         shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(2.dp, DarkGreen),
         colors = ButtonDefaults.buttonColors(
-            containerColor = DarkGreen,
-            contentColor = Color.White
+            containerColor = Color.White,
+            contentColor = DarkGreen,
         )
     ) {
         Text(
-            text = title,
+            text = "Back to Home",
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold
         )
