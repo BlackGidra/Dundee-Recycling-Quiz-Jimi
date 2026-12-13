@@ -12,10 +12,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,26 +20,24 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.daniel.recyclingquiz.domain.QuizTopic
+import com.daniel.recyclingquiz.ui.components.general.TopBar
 import com.daniel.recyclingquiz.ui.components.quiz.AnswerButton
 import com.daniel.recyclingquiz.ui.components.quiz.ExplanationCard
 import com.daniel.recyclingquiz.ui.components.quiz.SubmitButton
 import com.daniel.recyclingquiz.ui.components.quiz.TipCard
-import com.daniel.recyclingquiz.ui.components.general.TopBar
 import com.daniel.recyclingquiz.ui.theme.DarkGreen
+import com.daniel.recyclingquiz.viewmodel.QuizUiState
 
 @Composable
-fun QuizScreen(onQuizFinished: (Int) -> Unit){
-    val question = QuizTopic.entries
-    var currentIndex by remember { mutableStateOf(0)}
-    var selectedOption by remember {mutableStateOf<Int?>(null)}
-    var isSubmitted by remember {mutableStateOf(false)}
-    var score by remember {mutableStateOf(0)}
-
-    val current = question[currentIndex]
+fun QuizScreen(
+    uiState: QuizUiState,
+    onOptionSelected: (Int) -> Unit,
+    onPrimaryActionClick: () -> Unit
+) {
+    val current = uiState.currentQuestion
 
     TopBar(title = current.topicTitle)
-    //Progression block
+    // Progression block
     Spacer(modifier = Modifier.size(10.dp))
 
     Column(
@@ -52,19 +46,18 @@ fun QuizScreen(onQuizFinished: (Int) -> Unit){
             .padding(start = 20.dp, end = 20.dp)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Question " + current.questionNumber +"/4",
+                text = "Question ${current.questionNumber}/4",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = DarkGreen
             )
             Text(
-                text = "Score: " + score,
+                text = "Score: ${uiState.score}",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = DarkGreen
@@ -73,7 +66,7 @@ fun QuizScreen(onQuizFinished: (Int) -> Unit){
 
         Spacer(modifier = Modifier.size(5.dp))
         LinearProgressIndicator(
-            progress = {current.questionNumber.toFloat() / 4f},
+            progress = { current.getTopicProgress() },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp)
@@ -90,13 +83,14 @@ fun QuizScreen(onQuizFinished: (Int) -> Unit){
     TipCard(tip = current.tip)
     Spacer(modifier = Modifier.size(12.dp))
 
-    //Question block
-    Column(modifier = Modifier
-        .fillMaxWidth()
-        .padding(start = 18.dp, end = 18.dp)
+    // Question block
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 18.dp, end = 18.dp)
     ) {
         Text(
-            text = current.questions,
+            text = current.questionText,
             fontSize = 20.sp,
             fontWeight = FontWeight.SemiBold,
             color = Color.Black
@@ -105,49 +99,29 @@ fun QuizScreen(onQuizFinished: (Int) -> Unit){
         current.options.forEachIndexed { index, option ->
             AnswerButton(
                 title = option,
-                isSelected = selectedOption == index,
-                isSubmitted = isSubmitted,
-                isCorrect = index == current.correctAnswer,
-                onClick = {
-                    if (!isSubmitted) {
-                        selectedOption = index
-                    }
-                }
+                isSelected = uiState.selectedOptionIndex == index,
+                isSubmitted = uiState.isSubmitted,
+                isCorrect = current.isCorrect(index),
+                onClick = { onOptionSelected(index) }
             )
             if (index < current.options.lastIndex) {
                 Spacer(modifier = Modifier.size(10.dp))
             }
         }
     }
-    if (isSubmitted) {
+
+    if (uiState.isSubmitted) {
         Spacer(modifier = Modifier.size(10.dp))
-        ExplanationCard(explanation = current.explanation, selectedOption == current.correctAnswer)
+        ExplanationCard(
+            explanation = current.explanation,
+            isCorrect = uiState.isSelectedCorrect
+        )
     }
+
     Spacer(modifier = Modifier.size(10.dp))
     SubmitButton(
-        text = when {
-            !isSubmitted -> "Submit Answer"
-            currentIndex == question.lastIndex -> "See Results"
-            (currentIndex + 1) % 4 == 0 -> "Next Topic"
-            currentIndex < question.lastIndex -> "Next Question"
-            else -> "Error"
-        },
-        enabled = selectedOption != null,
-        onClick = {
-            if (!isSubmitted) {
-                isSubmitted = true
-                if (selectedOption == current.correctAnswer) {
-                    score++
-                }
-            } else if (currentIndex < question.lastIndex) {
-                currentIndex++
-                selectedOption = null
-                isSubmitted = false
-            } else {
-                onQuizFinished(score)
-            }
-        }
+        text = uiState.actionButtonText,
+        enabled = uiState.selectedOptionIndex != null,
+        onClick = onPrimaryActionClick
     )
-
-
 }

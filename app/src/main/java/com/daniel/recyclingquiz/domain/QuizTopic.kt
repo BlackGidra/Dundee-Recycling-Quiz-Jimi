@@ -160,5 +160,24 @@ enum class QuizTopic(
         options = listOf("A. Food waste caddy", "B. Burgundy bin", "C. Grey general bin"),
         correctAnswer = 0,
         explanation = "Cooked leftovers, meat, and bones are all accepted in the Food waste caddy (Dundee Council)."
-    ),
+    );
+
+    fun toQuizQuestion(): QuizQuestion {
+        return QuizQuestion(
+            id = ordinal + 1,
+            topicTitle = topicTitle,
+            questionNumber = questionNumber,
+            tip = tip,
+            questionText = questions,
+            options = options,
+            correctAnswerIndex = correctAnswer,
+            explanation = explanation
+        )
+    }
+
+    companion object {
+        fun toQuestionList(): List<QuizQuestion> {
+            return entries.map { it.toQuizQuestion() }
+        }
+    }
 }

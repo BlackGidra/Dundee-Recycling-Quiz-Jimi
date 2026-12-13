@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -39,11 +40,11 @@ fun ExplanationCard(explanation: String, isCorrect: Boolean = false){
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(100.dp)
+            .heightIn(min = 100.dp)
             .padding(start = 20.dp, end = 20.dp)
             .background(bgColor, RoundedCornerShape(10.dp))
             .border(width = 1.dp, borderColor, RoundedCornerShape(10.dp))
-            .padding(start = 14.dp),
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.Center,
     ) {
         Text(

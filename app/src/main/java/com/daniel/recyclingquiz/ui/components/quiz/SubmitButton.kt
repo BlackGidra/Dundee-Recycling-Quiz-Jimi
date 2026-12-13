@@ -2,6 +2,7 @@ package com.daniel.recyclingquiz.ui.components.quiz
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -27,7 +28,7 @@ fun SubmitButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 28.dp)
-            .height(60.dp),
+            .heightIn(min = 60.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = DarkGreen,
